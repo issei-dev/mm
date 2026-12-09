@@ -403,13 +403,15 @@ function homePage() {
     );
   }
 
-  return [
-    hero,
-    section("ファイナリスト", grid(finalists, finalistCard)),
-    section("お題・投票", grid(missions, missionCard)),
-    sponsorSection()
-  ];
-}
+  // File: app.js
+
+return [
+  hero,
+  homeRankingSection(),
+  section("ファイナリスト", grid(finalists, finalistCard)),
+  section("お題・投票", grid(missions, missionCard)),
+  sponsorSection()
+];
 
 function profileResults(person) {
   const panel = el("div", "panel");
