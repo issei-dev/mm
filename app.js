@@ -368,17 +368,32 @@ function missionCard(mission) {
   return card;
 }
 
+// File: app.js
+
 function sponsorSection() {
   const cards = grid(sponsors, (sponsor) => {
     const card = el("article", "sponsor-card");
-    card.append(
-      picture(sponsor.photo, "", sponsor.wordmark, { square: true, color: sponsor.color }),
-      el("h3", "sponsor-name", sponsor.name)
-    );
-    return card;
-  }, "grid staff-grid");
 
-  return section("協賛企業", p("OFFICIAL SPONSORS", "eyebrow"), cards);
+    const logo = picture(sponsor.photo, "", sponsor.wordmark, {
+      square: true,
+      color: sponsor.color
+    });
+
+    logo.classList.add("sponsor-logo");
+    logo.style.background = "transparent";
+    logo.setAttribute("aria-hidden", "true");
+
+    card.append(logo, el("h3", "sponsor-name", sponsor.name));
+    return card;
+  }, "sponsor-grid");
+
+  const block = el("section", "section sponsor-section");
+  const heading = el("h2", "", "協賛企業");
+  heading.id = "sponsors-heading";
+  block.setAttribute("aria-labelledby", heading.id);
+  block.append(p("OFFICIAL SPONSORS", "eyebrow"), heading, cards);
+
+  return block;
 }
 
 function homePage() {
