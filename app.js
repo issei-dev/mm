@@ -8,7 +8,7 @@ const finalists = [
     name: "白石 美月",
     university: "桜陵大学 文学部3年",
     age: 21,
-    photo: "images/finalist-01.jpg",
+    photo: "images/finalist-01.PNG",
     profile: "喫茶店巡りとフィルム写真が好きです。休日は街を歩きながら撮影しています。",
     appeal: "色と小物の組み合わせで、毎回違う雰囲気をお届けします。"
   },
@@ -17,7 +17,7 @@ const finalists = [
     name: "一ノ瀬 凛",
     university: "青嶺大学 経済学部4年",
     age: 22,
-    photo: "images/finalist-02.jpg",
+    photo: "images/finalist-02.PNG",
     profile: "大学ではダンスサークルに所属。普段はモノトーンの服をよく着ます。",
     appeal: "静止画でも、動きのあるステージでも、自分らしい見せ方に挑戦します。"
   },
@@ -26,7 +26,7 @@ const finalists = [
     name: "花宮 結衣",
     university: "彩葉大学 教育学部3年",
     age: 21,
-    photo: "images/finalist-03.jpg",
+    photo: "images/finalist-03.PNG",
     profile: "趣味は古着探しと手芸。気に入った服は自分で少しずつ手を加えています。",
     appeal: "何気ない服の組み合わせにも、私ならではの工夫を見つけてもらえたらうれしいです。"
   },
@@ -35,7 +35,7 @@ const finalists = [
     name: "水瀬 葵",
     university: "海明大学 国際学部2年",
     age: 20,
-    photo: "images/finalist-04.jpg",
+    photo: "images/finalist-04.PNG",
     profile: "旅行先で市場をのぞくのが楽しみです。最近は旅先で出会った色を服に取り入れています。",
     appeal: "普段の私を知る友人にも驚かれるような、新しい一面を見せたいです。"
   },
@@ -44,7 +44,7 @@ const finalists = [
     name: "橘 紗良",
     university: "星央大学 芸術学部4年",
     age: 22,
-    photo: "images/finalist-05.jpg",
+    photo: "images/finalist-05.PNG",
     profile: "舞台美術を学んでいます。衣装だけでなく、背景や光との組み合わせも好きです。",
     appeal: "写真2枚を並べたときに、小さな物語が見えるような作品を目指します。"
   }
