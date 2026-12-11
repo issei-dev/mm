@@ -396,6 +396,8 @@ function sponsorSection() {
   return block;
 }
 
+// File: app.js
+
 function homePage() {
   const hero = el("section", "hero");
   const current = activeMission();
@@ -410,7 +412,10 @@ function homePage() {
       : link("お題・結果を見る", "#missions", "button")
   );
 
-  const first = missions.find((mission) => mission.id === "cute" && mission.finalizedPoints);
+  const first = missions.find(
+    (mission) => mission.id === "cute" && mission.finalizedPoints
+  );
+
   if (first) {
     hero.append(
       p("第１ミッション「かわいい」１位：橘 紗良"),
@@ -418,15 +423,26 @@ function homePage() {
     );
   }
 
-  // File: app.js
+  let ranking;
 
-return [
-  hero,
-  homeRankingSection(),
-  section("ファイナリスト", grid(finalists, finalistCard)),
-  section("お題・投票", grid(missions, missionCard)),
-  sponsorSection()
-];
+  try {
+    ranking = homeRankingSection();
+  } catch (error) {
+    console.error("ランキングの表示に失敗しました。", error);
+    ranking = section(
+      "現在の獲得票ランキング",
+      p("ランキングを表示できませんでした。", "status")
+    );
+  }
+
+  return [
+    hero,
+    ranking,
+    section("ファイナリスト", grid(finalists, finalistCard)),
+    section("お題・投票", grid(missions, missionCard)),
+    sponsorSection()
+  ];
+}
 
 function profileResults(person) {
   const panel = el("div", "panel");
