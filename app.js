@@ -407,7 +407,9 @@
       p("2026 SEASON · 5 FINALISTS · 6 MISSIONS", "eyebrow"),
       el("h1", "", "キャンパス・ミッション・クイーン"),
       p("６つのお題、５つの個性。"),
-      p("登録会員：約8,000名"),
+      // File: app.js
+
+      p(`登録会員：${(window.CMQ_REGISTERED_MEMBERS ?? 8000).toLocaleString("ja-JP")}名`),
       current
         ? link(`作品公開中｜${current.title || current.category}`, `#mission/${current.id}`, "button")
         : link("お題・結果を見る", "#missions", "button")
