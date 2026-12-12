@@ -5,7 +5,7 @@
 const SITE_NAME = "キャンパス・ミッション・クイーン 2026";
 const missions = window.CMQ_MISSIONS ?? [];
 const app = document.getElementById("app");
-const imagePath = (name) => `images/${name}.png`;
+const imagePath = (name) => `images/${name}.PNG`;
 
 const finalists = [
   {
@@ -816,7 +816,7 @@ function adminLogin() {
 }
 
 function validPng(file) {
-  return file.type === "image/png" && file.size <= 5 * 1024 * 1024;
+  return file.type === "image/PNG" && file.size <= 5 * 1024 * 1024;
 }
 
 function imageSlot(person, kind, title, options = {}) {
@@ -833,7 +833,7 @@ function imageSlot(person, kind, title, options = {}) {
 
   const form = el("form");
   const upload = input("file", `upload-${kind}`);
-  upload.accept = ".png,image/png";
+  upload.accept = ".PNG,image/PNG";
   upload.required = true;
   form.append(field(title, upload), button(saved ? "差し替える" : "保存する"));
 
