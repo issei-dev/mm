@@ -586,13 +586,13 @@ function missionPage(mission) {
     page.push(section("投票結果", resultPanel));
   }
 
-  if (mission.status === "open") {
-    const panel = el("div", "panel");
-    panel.append(member
-      ? votingForm(mission)
-      : p("ページ上部でデモ会員を設定すると投票できます。"));
-    page.push(section("このお題に投票", panel));
-  }
+  // File: app.js
+
+if (mission.status === "open") {
+  const panel = el("div", "panel");
+  panel.append(p("作品は公開中です。このサイトからの新規投票は受け付けていません。"));
+  page.push(section("投票について", panel));
+}
 
   return page;
 }
@@ -1171,7 +1171,12 @@ function render() {
   document.title = title ? `${title} | ${SITE_NAME}` : SITE_NAME;
   const content = [];
 
-  if (route !== "admin") content.push(memberBar());
+// File: app.js
+
+if (!member) {
+  panel.append(p("コメントは閲覧のみです。", "muted"));
+  return panel;
+}
 
   if (feedback) {
     const status = p(feedback, "status");
@@ -1194,6 +1199,6 @@ window.addEventListener("hashchange", () => {
 document.querySelector(".skip")?.addEventListener("click", (event) => {
   event.preventDefault();
   document.getElementById("main-content")?.focus();
-});
+})
 
 render();
