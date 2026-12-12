@@ -1265,6 +1265,8 @@ function adminPage() {
   ];
 }
 
+// File: app.js
+
 function render() {
   const [route, id] = (location.hash.slice(1) || "home").split("/");
   const person = findFinalist(id);
@@ -1299,13 +1301,6 @@ function render() {
 
   document.title = title ? `${title} | ${SITE_NAME}` : SITE_NAME;
   const content = [];
-
-// File: app.js
-
-if (!member) {
-  panel.append(p("コメントは閲覧のみです。", "muted"));
-  return panel;
-}
 
   if (feedback) {
     const status = p(feedback, "status");
