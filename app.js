@@ -119,8 +119,10 @@ let selectedFinalistId = "01";
 let voteSequence = 0;
 let feedback = "";
 
+// File: app.js
+
 const statuses = {
-  open: "投票受付中",
+  open: "作品公開中",
   closed: "投票終了",
   upcoming: "準備中"
 };
@@ -537,8 +539,12 @@ function homePage() {
     p("６つのお題、５つの個性。"),
     p(`登録会員：約${format(preVote.registered)}名`),
     current
-      ? link(`投票受付中｜${current.title}`, `#mission/${current.id}`, "button")
-      : link("お題・結果を見る", "#missions", "button")
+      // File: app.js
+
+// homePage() 内のボタン部分
+current
+  ? link(`作品公開中｜${current.title}`, `#mission/${current.id}`, "button")
+  : link("お題・結果を見る", "#missions", "button")
   );
 
   const first = missions.find(
