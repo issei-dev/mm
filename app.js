@@ -600,37 +600,30 @@ function profileResults(person) {
   return panel;
 }
 
+// File: app.js
+
 function commentPanel(person) {
   const panel = el("div", "panel");
-  const rows = comments.filter((row) => row.finalistId === person.id).reverse();
+  const rows = comments
+    .filter((row) => row.finalistId === person.id)
+    .reverse();
 
-  if (!rows.length) panel.append(p("まだコメントはありません。", "muted"));
+  if (rows.length === 0) {
+    panel.append(p("まだコメントはありません。", "muted"));
+  }
 
   for (const row of rows) {
     const article = el("article", "comment");
-    article.append(el("strong", "", row.nickname), p(row.text, "preline"));
+    article.append(
+      el("strong", "", row.nickname),
+      p(row.text, "preline")
+    );
     panel.append(article);
   }
 
-  if (!member) {
-    panel.append(p("コメントするには、上部でデモ会員を設定してください。", "muted"));
-    return panel;
-  }
-
-  const form = el("form");
-  const text = el("textarea");
-  text.id = "profile-comment";
-  text.required = true;
-  text.maxLength = 300;
-  form.append(field("応援コメント（300文字まで）", text), button("投稿する"));
-
-  form.addEventListener("submit", (event) => {
-    event.preventDefault();
-    const value = text.value.trim();
-    if (!member || !value) return;
-    comments.push({ finalistId: person.id, nickname: member.nickname, text: value });
-    announce("コメントを投稿しました。");
-  });
+  panel.append(p("コメントは閲覧のみです。", "muted"));
+  return panel;
+}
 
   panel.append(form);
   return panel;
