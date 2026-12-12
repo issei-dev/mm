@@ -533,12 +533,17 @@ function homePage() {
   const hero = el("section", "hero");
   const current = activeMission();
 
+  // File: app.js
+
   hero.append(
     p("2026 SEASON · 5 FINALISTS · 6 MISSIONS", "eyebrow"),
     el("h1", "", "キャンパス・ミッション・クイーン"),
     p("６つのお題、５つの個性。"),
     p(`登録会員：約${format(preVote.registered)}名`),
     current
+      ? link(`作品公開中｜${current.title}`, `#mission/${current.id}`, "button")
+      : link("お題・結果を見る", "#missions", "button")
+  );
       // File: app.js
 
 // homePage() 内のボタン部分
