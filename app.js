@@ -461,7 +461,33 @@
     }
 
     scores.append(list.childElementCount ? list : p("公開済みのお題はありません。"));
-    scores.append(p("個別の投票者データは掲載していません。", "muted"));
+    // File: app.js
+
+    const paidSupporters = readableMissions().flatMap((mission) =>
+      (mission.publicPaidSupporters?.[person.id] ?? []).map((supporter) => ({
+        category: mission.category,
+        nickname: supporter.nickname,
+        points: readPoints(supporter.points)
+      }))
+    );
+
+    if (paidSupporters.length > 0) {
+      const supporters = el("ul");
+
+      for (const supporter of paidSupporters) {
+        supporters.append(
+          el("li", "", `${supporter.nickname}さん：${points(supporter.points)}`)
+        );
+      }
+
+      scores.append(
+        el("h3", "", `${paidSupporters[0].category}｜公開されている課金支援`),
+        supporters,
+        p("公開ニックネームが確認できる課金票のみ掲載しています。", "muted")
+      );
+    } else {
+      scores.append(p("個別の投票者データは掲載していません。", "muted"));
+    }
 
     const comments = el("div", "panel");
     if (person.id === "01") {
