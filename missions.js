@@ -2,6 +2,8 @@
 
 "use strict";
 
+window.CMQ_REGISTERED_MEMBERS = 11776;
+
 window.CMQ_MISSIONS = [
   {
     id: "cute",
@@ -43,7 +45,7 @@ window.CMQ_MISSIONS = [
     id: "cool",
     category: "クール",
     title: "クール",
-    description: "第２ミッション。服のシルエット、背景の直線、視線や立ち姿。１枚目は全身の着こなし、２枚目は表情とディテール。５人がそれぞれの「クール」を２枚で表現します。",
+    description: "第２ミッションは投票受付期間中です。５人がそれぞれの「クール」を２枚で表現します。掲載している得票は途中集計です。",
     status: "open",
     entries: {
       "01": {
@@ -66,6 +68,32 @@ window.CMQ_MISSIONS = [
         title: "窓の外に立つ",
         photos: ["窓枠の中心を外す", "こちら側にいる人"]
       }
+    },
+    finalizedPoints: {
+      "01": 8331,
+      "02": 0,
+      "03": 0,
+      "04": 29461,
+      "05": 0
+    },
+    finalizedPaidPoints: {
+      "01": 400,
+      "02": 0,
+      "03": 0,
+      "04": 0,
+      "05": 0
+    },
+    publicPaidSupporters: {
+      "01": [
+        {
+          nickname: "ねこじた@自由",
+          points: 300
+        },
+        {
+          nickname: "ももん",
+          points: 100
+        }
+      ]
     }
   },
   {
