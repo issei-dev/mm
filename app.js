@@ -398,6 +398,135 @@ function sponsorSection() {
 
 // File: app.js
 
+// File: app.js
+
+function homeRankingSection() {
+  const parts = [
+    { key: "general", label: "一般投票", css: "vote-general" },
+    { key: "mission", label: "ミッション投票", css: "vote-mission" },
+    { key: "paid", label: "課金投票", css: "vote-paid" }
+  ];
+
+  let hasUnsplitResult = false;
+
+  const rows = finalists.map((person) => {
+    const general = preVote.memberPoints[person.id] ?? 0n;
+    let mission = 0n;
+    let paid = 0n;
+
+    for (const item of missions) {
+      if (item.status !== "open" && item.status !== "closed") continue;
+
+      const finalized = BigInt(item.finalizedPoints?.[person.id] ?? 0);
+      const rawPaid = item.finalizedPaidPoints?.[person.id];
+      const paidText = String(rawPaid ?? "");
+      const knownPaid = /^\d+$/.test(paidText) ? BigInt(paidText) : null;
+      const hasBreakdown = knownPaid !== null && knownPaid <= finalized;
+      const finalizedPaid = hasBreakdown ? knownPaid : 0n;
+
+      if (finalized > 0n && !hasBreakdown) {
+        hasUnsplitResult = true;
+      }
+
+      mission += finalized - finalizedPaid;
+      paid += finalizedPaid;
+
+      for (const vote of votes) {
+        if (!vote.valid || vote.finalistId !== person.id || vote.missionId !== item.id) {
+          continue;
+        }
+
+        if (vote.kind === "free") mission += vote.points;
+        if (vote.kind === "paid") paid += vote.points;
+      }
+    }
+
+    return {
+      person,
+      general,
+      mission,
+      paid,
+      total: general + mission + paid
+    };
+  });
+
+  rows.sort((a, b) => {
+    if (a.total === b.total) return a.person.id.localeCompare(b.person.id);
+    return a.total > b.total ? -1 : 1;
+  });
+
+  const block = el("section", "section home-ranking panel");
+  const heading = el("h2", "", "現在の獲得票ランキング");
+  heading.id = "home-ranking-title";
+  block.setAttribute("aria-labelledby", heading.id);
+
+  const legend = el("ul", "ranking-legend");
+  legend.setAttribute("aria-label", "グラフの凡例");
+
+  for (const part of parts) {
+    const item = el("li");
+    const key = el("span", `vote-key ${part.css}`);
+    key.setAttribute("aria-hidden", "true");
+    item.append(key, document.createTextNode(part.label));
+    legend.append(item);
+  }
+
+  const list = el("ol", "ranking-rows");
+  const max = rows[0]?.total ?? 0n;
+  let previous = null;
+  let rank = 0;
+
+  rows.forEach((row, index) => {
+    if (row.total !== previous) rank = index + 1;
+    previous = row.total;
+
+    const item = el("li");
+    item.value = rank;
+
+    const head = el("div", "ranking-row-head");
+    head.append(
+      link(row.person.name, `#profile/${row.person.id}`),
+      el("strong", "", `会員票 ${pointText(row.total)}`)
+    );
+
+    const track = el("div", "ranking-track");
+    track.setAttribute("aria-hidden", "true");
+    const details = el("div", "ranking-breakdown muted");
+
+    for (const part of parts) {
+      const value = row[part.key];
+
+      if (max > 0n && value > 0n) {
+        const segment = el("span", `ranking-segment ${part.css}`);
+        segment.style.width = `${Number((value * 10000n) / max) / 100}%`;
+        track.append(segment);
+      }
+
+      details.append(el("span", "", `${part.label} ${pointText(value)}`));
+    }
+
+    item.append(head, track, details);
+    list.append(item);
+  });
+
+  block.append(
+    p("MEMBER VOTE RANKING", "eyebrow"),
+    heading,
+    p("会員票のみで集計しています。", "muted"),
+    legend,
+    list
+  );
+
+  if (hasUnsplitResult) {
+    block.append(p(
+      "※ 無料・課金の内訳が未記録の確定票は、暫定的に「ミッション投票」に含めています。",
+      "ranking-note muted"
+    ));
+  }
+
+  return block;
+}
+
 function homePage() {
   const hero = el("section", "hero");
   const current = activeMission();
