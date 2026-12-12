@@ -45,8 +45,8 @@ window.CMQ_MISSIONS = [
     id: "cool",
     category: "クール",
     title: "クール",
-    description: "第２ミッションは投票受付期間中です。５人がそれぞれの「クール」を２枚で表現します。掲載している得票は途中集計です。",
-    status: "open",
+    description: "第２ミッションの投票は終了しました。一般投票１位は一ノ瀬凛、２位は花宮結衣、３位は水瀬葵。下の投票結果には課金票も含まれます。",
+    status: "closed",
     entries: {
       "01": {
         title: "ガラス越しではなく",
@@ -70,11 +70,11 @@ window.CMQ_MISSIONS = [
       }
     },
     finalizedPoints: {
-      "01": 8331,
-      "02": 0,
-      "03": 0,
+      "01": 8679,
+      "02": 31084,
+      "03": 30217,
       "04": 29461,
-      "05": 0
+      "05": 8816
     },
     finalizedPaidPoints: {
       "01": 400,
