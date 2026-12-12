@@ -937,10 +937,10 @@ function adminLogin() {
   return [panel];
 }
 
-function validPng(file) {
-  return file.type === "image/PNG" && file.size <= 5 * 1024 * 1024;
-}
-
+3function validPng(file) {
+4  return file.type === "image/png"
+5    && file.size <= 5 * 1024 * 1024;
+6}
 function imageSlot(person, kind, title, options = {}) {
   const key = `${person.id}:${kind}`;
   const panel = el("article", "card");
